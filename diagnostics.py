@@ -20,9 +20,7 @@ def smooth_2d(arr, sigma=1.1):
     pad = max(3, min(clean.shape[1] - 1, int(round(sigma * 3.0))))
     padded = np.pad(clean, ((0, 0), (pad, pad)), mode="wrap")
     ksize = pad * 2 + 1
-    blurred = cv2.GaussianBlur(
-        padded, (ksize, ksize), sigmaX=sigma, sigmaY=sigma, borderType=cv2.BORDER_REPLICATE
-    )
+    blurred = cv2.GaussianBlur(padded, (ksize, ksize), sigmaX=sigma, sigmaY=sigma, borderType=cv2.BORDER_REPLICATE)
     return blurred[:, pad:-pad]
 
 
@@ -89,7 +87,7 @@ def compute_temp_advection_and_frontogenesis(t_k, u_ms, v_ms, lats, lons):
 def compute_q_vector(t_k, z_m2s2, level_hpa, lats, lons):
     """
     Computes geostrophic Q-vector magnitude (scaled 1e13) and Q-vector divergence (scaled 1e16).
-    Note: z_m2s2 must be geopotential in m^2/s^2 (for GFS HGT in gpm, pass hgt * GRAVITY).
+    Expects z_m2s2 in geopotential (m^2/s^2); multiply GFS HGT (gpm) by GRAVITY first.
     Masks the equatorial band (|lat| < 5°) to avoid division-by-zero in Coriolis f.
     """
     dx, dy, f = grid_metrics(lats, lons)
@@ -99,7 +97,6 @@ def compute_q_vector(t_k, z_m2s2, level_hpa, lats, lons):
     t_s = smooth_2d(t_k, sigma=1.6)
     phi_s = smooth_2d(z_m2s2, sigma=1.6)
 
-    # Geostrophic wind
     u_g = -(1.0 / f_safe) * d_dy(phi_s, dy) * eq_taper
     v_g = (1.0 / f_safe) * d_dx(phi_s, dx) * eq_taper
 
@@ -124,9 +121,8 @@ def compute_ivt_or_layer_transport(q_dict, u_dict, v_dict, levels_hpa, as_mean_g
     """
     Trapezoidal pressure integral for Integrated Vapor Transport (kg/m/s):
       IVT = (1/g) * sqrt((∫ q u dp)^2 + (∫ q v dp)^2)
-    If as_mean_gkg_ms=True, returns layer-mean moisture transport in (g/kg)*(m/s).
     """
-    lvls = sorted([int(l) for l in levels_hpa], reverse=True)  # e.g. 1000 -> 300
+    lvls = sorted([int(l) for l in levels_hpa], reverse=True)
     if as_mean_gkg_ms:
         q_stack = np.stack([q_dict[l] for l in lvls], axis=0) * 1000.0
         u_stack = np.stack([u_dict[l] for l in lvls], axis=0)
@@ -137,7 +133,7 @@ def compute_ivt_or_layer_transport(q_dict, u_dict, v_dict, levels_hpa, as_mean_g
     qv_int = np.zeros_like(q_dict[lvls[0]], dtype=np.float32)
     for i in range(len(lvls) - 1):
         p0, p1 = lvls[i], lvls[i + 1]
-        dp_pa = float(p0 - p1) * 100.0  # positive
+        dp_pa = float(p0 - p1) * 100.0
         qu_int += 0.5 * (q_dict[p0] * u_dict[p0] + q_dict[p1] * u_dict[p1]) * dp_pa
         qv_int += 0.5 * (q_dict[p0] * v_dict[p0] + q_dict[p1] * v_dict[p1]) * dp_pa
 
@@ -152,7 +148,7 @@ def compute_kuchera_slr(t_levels_dict):
     slr = np.where(
         t_max > 271.16,
         np.maximum(5.0, 12.0 + 2.0 * (271.16 - t_max)),
-        np.minimum(30.0, 12.0 + (271.16 - t_max)),
+        np.minimum(30.0, 12.0 + (271.16 - t_max))
     )
     return slr.astype(np.float32)
 
@@ -173,7 +169,7 @@ def compute_layer_sepv(t_bot, u_bot, v_bot, p_bot, t_top, u_top, v_top, p_top, l
     Saturated Equivalent Potential Vorticity (SEPV) in PVU for a pressure layer [p_bot, p_top].
     """
     dx, dy, f = grid_metrics(lats, lons)
-    dp_pa = float(p_top - p_bot) * 100.0  # negative (pressure decreases upward)
+    dp_pa = float(p_top - p_bot) * 100.0  # negative
 
     te_bot = smooth_2d(compute_saturated_theta_e(t_bot, p_bot), sigma=1.2)
     te_top = smooth_2d(compute_saturated_theta_e(t_top, p_top), sigma=1.2)
@@ -191,7 +187,6 @@ def compute_layer_sepv(t_bot, u_bot, v_bot, p_bot, t_top, u_top, v_top, p_top, l
     zeta = d_dx(v_mid, dx) - d_dy(u_mid, dy)
     abs_vort = f + zeta
 
-    # Ertel PV formula in pressure coordinates with θe* (1 PVU = 1e-6 K m^2 / (kg s)):
     sepv = -GRAVITY * (du_dp * dte_dy - dv_dp * dte_dx + abs_vort * dte_dp) * 1e6
     return np.clip(sepv, -20.0, 20.0).astype(np.float32)
 
@@ -199,12 +194,10 @@ def compute_layer_sepv(t_bot, u_bot, v_bot, p_bot, t_top, u_top, v_top, p_top, l
 def compute_2pvu_theta(t_dict, u_dict, v_dict, levels_hpa, lats, lons, target_pvu=2.0):
     """
     Finds the dynamic tropopause (|PV| = 2.0 PVU) across upper pressure levels
-    using full pressure-coordinate Ertel PV (including the baroclinic tilting term)
-    and searches top-down so tropopause folds match standard dynamic tropopause maps.
-    Interpolates Potential Temperature θ (K), clamped to [170, 550] K.
+    using full pressure-coordinate Ertel PV and searches top-down.
     """
     dx, dy, f = grid_metrics(lats, lons)
-    lvls = sorted([int(l) for l in levels_hpa], reverse=True)  # e.g. 500 -> 100
+    lvls = sorted([int(l) for l in levels_hpa], reverse=True)
     n_lvl = len(lvls)
     H, W = lats.shape[0], lons.shape[0]
 
