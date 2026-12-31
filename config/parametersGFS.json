@@ -5,15 +5,26 @@
       "name": "6-Hour Accumulated Snowfall",
       "grib_param": "weasd",
       "is_snow": true,
-      "interval_hours": 6,
       "levtype": "sfc",
       "type": "fc",
       "unit": "in",
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.393701,
-        "val_points": [0.0, 1.0, 10.0, 36.0, 150.0],
-        "byte_points": [0, 100, 200, 226, 255]
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -23,22 +34,34 @@
         "latest_contours": "{model}_{param}_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
-      }
+      },
+      "interval_hours": 6
     },
     "asnow_24h": {
       "id": "asnow_24h",
       "name": "24-Hour Accumulated Snowfall",
       "grib_param": "weasd",
       "is_snow": true,
-      "interval_hours": 24,
       "levtype": "sfc",
       "type": "fc",
       "unit": "in",
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.393701,
-        "val_points": [0.0, 1.0, 10.0, 36.0, 150.0],
-        "byte_points": [0, 100, 200, 226, 255]
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -48,7 +71,45 @@
         "latest_contours": "{model}_{param}_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
-      }
+      },
+      "interval_hours": 24
+    },
+    "asnow_48h": {
+      "id": "asnow_48h",
+      "name": "48-Hour Accumulated Snowfall",
+      "grib_param": "weasd",
+      "is_snow": true,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 0.393701,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 48
     },
     "asnow": {
       "id": "asnow",
@@ -61,8 +122,42 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.393701,
-        "val_points": [0.0, 1.0, 10.0, 36.0, 150.0],
-        "byte_points": [0, 100, 200, 226, 255]
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "cape": {
+      "id": "cape",
+      "name": "Surface-Based CAPE",
+      "grib_param": "cape",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "J/Kg",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 10000.0
       },
       "contours": [],
       "filename_patterns": {
@@ -78,15 +173,24 @@
       "id": "tp_6h",
       "name": "6-Hour Accumulated Precipitation",
       "grib_param": "tp",
-      "interval_hours": 6,
       "levtype": "sfc",
       "type": "fc",
       "unit": "in",
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.0393701,
-        "val_points": [0.0, 1.0, 10.0, 50.0],
-        "byte_points": [0, 100, 200, 255]
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          50.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -96,21 +200,31 @@
         "latest_contours": "{model}_{param}_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
-      }
+      },
+      "interval_hours": 6
     },
     "tp_24h": {
       "id": "tp_24h",
       "name": "24-Hour Accumulated Precipitation",
       "grib_param": "tp",
-      "interval_hours": 24,
       "levtype": "sfc",
       "type": "fc",
       "unit": "in",
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.0393701,
-        "val_points": [0.0, 1.0, 10.0, 50.0],
-        "byte_points": [0, 100, 200, 255]
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          50.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -120,7 +234,8 @@
         "latest_contours": "{model}_{param}_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
-      }
+      },
+      "interval_hours": 24
     },
     "tp": {
       "id": "tp",
@@ -132,8 +247,18 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.0393701,
-        "val_points": [0.0, 1.0, 10.0, 50.0],
-        "byte_points": [0, 100, 200, 255]
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          50.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -176,17 +301,39 @@
         "latest_manifest": "{model}_{param}_manifest.json"
       }
     },
-    "cape": {
-      "id": "cape",
-      "name": "Surface-Based CAPE",
-      "grib_param": "cape",
+    "2d": {
+      "id": "2d",
+      "name": "2m Dewpoint",
+      "grib_param": "2d",
       "levtype": "sfc",
       "type": "fc",
-      "unit": "J/Kg",
+      "unit": "°F",
       "scaling": {
         "mode": "linear",
-        "min_val": 0.0,
-        "max_val": 10000.0
+        "min_val": 227.5944,
+        "max_val": 322.0389
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "feels_like": {
+      "id": "feels_like",
+      "name": "2m Apparent Temperature",
+      "grib_param": "aptmp",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
       },
       "contours": [],
       "filename_patterns": {
@@ -206,15 +353,30 @@
       "type": "fc",
       "unit": "in/hr",
       "ptype_source": {
-        "grib_params": ["crain", "csnow", "cfrzr", "cicep"],
+        "grib_params": [
+          "crain",
+          "csnow",
+          "cfrzr",
+          "cicep"
+        ],
         "levtype": "sfc",
         "type": "fc"
       },
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 141.7322834646,
-        "val_points": [0.0, 0.1, 1.0, 2.5],
-        "byte_points": [0, 100, 200, 255]
+        "val_points": [
+          0.0,
+          0.1,
+          1.0,
+          2.5
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          255
+        ]
       },
       "contour_sources": [
         {
@@ -223,7 +385,10 @@
           "levtype": "sfc",
           "unit": "mb",
           "contours_settings": {
-            "blur_kernel": [5, 5],
+            "blur_kernel": [
+              5,
+              5
+            ],
             "blur_sigma": 1.2,
             "coarsen_stride": 2
           },
@@ -243,12 +408,18 @@
         {
           "id": "thickness_1000_500",
           "type": "thickness",
-          "grib_param": "z",
+          "grib_param": "gh",
           "levtype": "pl",
-          "levelist": [500, 1000],
+          "levelist": [
+            500,
+            1000
+          ],
           "unit": "dam",
           "contours_settings": {
-            "blur_kernel": [7, 7],
+            "blur_kernel": [
+              7,
+              7
+            ],
             "blur_sigma": 1.5,
             "coarsen_stride": 2
           },
@@ -285,8 +456,26 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 0.0393701,
-        "val_points": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0],
-        "byte_points": [0, 32, 64, 96, 128, 160, 192, 255]
+        "val_points": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "byte_points": [
+          0,
+          32,
+          64,
+          96,
+          128,
+          160,
+          192,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -306,7 +495,11 @@
       "levelist": 1000,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -325,7 +518,11 @@
       "levelist": 925,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -344,7 +541,11 @@
       "levelist": 850,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -363,7 +564,11 @@
       "levelist": 700,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -382,7 +587,11 @@
       "levelist": 600,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -401,7 +610,11 @@
       "levelist": 500,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -420,7 +633,149 @@
       "levelist": 400,
       "type": "fc",
       "unit": "°F",
-      "scaling": { "mode": "linear", "min_val": 216.4833, "max_val": 327.5944 },
+      "scaling": {
+        "mode": "linear",
+        "min_val": 216.4833,
+        "max_val": 327.5944
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t300": {
+      "id": "t300",
+      "name": "300mb Temperature",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 300,
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 173.15,
+        "max_val": 303.15
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t250": {
+      "id": "t250",
+      "name": "250mb Temperature",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 250,
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 173.15,
+        "max_val": 303.15
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t200": {
+      "id": "t200",
+      "name": "200mb Temperature",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 200,
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 173.15,
+        "max_val": 303.15
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t100": {
+      "id": "t100",
+      "name": "100mb Temperature",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 100,
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 173.15,
+        "max_val": 303.15
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t50": {
+      "id": "t50",
+      "name": "50mb Temperature",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 50,
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 173.15,
+        "max_val": 303.15
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t10": {
+      "id": "t10",
+      "name": "10mb Temperature",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 10,
+      "type": "fc",
+      "unit": "°F",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 173.15,
+        "max_val": 303.15
+      },
       "contours": [],
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
@@ -433,7 +788,7 @@
     },
     "pva": {
       "id": "pva",
-      "name": "500mb Height & Vort",
+      "name": "500mb Relative Vorticity",
       "grib_param": "absv",
       "levtype": "pl",
       "levelist": 500,
@@ -442,8 +797,16 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 100000.0,
-        "val_points": [0.0, 3.0, 80.0],
-        "byte_points": [0, 30, 107]
+        "val_points": [
+          0.0,
+          3.0,
+          80.0
+        ],
+        "byte_points": [
+          0,
+          30,
+          107
+        ]
       },
       "contour_source": {
         "grib_param": "gh",
@@ -452,7 +815,10 @@
         "unit": "dam"
       },
       "contours_settings": {
-        "blur_kernel": [3, 3],
+        "blur_kernel": [
+          3,
+          3
+        ],
         "blur_sigma": 0.9,
         "coarsen_stride": 2
       },
@@ -473,8 +839,91 @@
         "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
         "run_contours": "{model}_z500_{date}_{run}z_contours.json",
         "latest_contours": "{model}_z500_contours.json",
-        "run_manifest": "{model}_z500_{date}_{run}z_manifest.json",
-        "latest_manifest": "{model}_z500_manifest.json"
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "vo850": {
+      "id": "vo850",
+      "name": "850mb Relative Vorticity",
+      "grib_param": "absv",
+      "levtype": "pl",
+      "levelist": 850,
+      "type": "fc",
+      "unit": "10^-5 s^-1",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 100000.0,
+        "val_points": [
+          0.0,
+          80.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "vo700": {
+      "id": "vo700",
+      "name": "700mb Relative Vorticity",
+      "grib_param": "absv",
+      "levtype": "pl",
+      "levelist": 700,
+      "type": "fc",
+      "unit": "10^-5 s^-1",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 100000.0,
+        "val_points": [
+          0.0,
+          80.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "z500": {
+      "id": "z500",
+      "name": "500mb Geopotential Height",
+      "grib_param": "gh",
+      "levtype": "pl",
+      "levelist": 500,
+      "type": "fc",
+      "unit": "dam",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 400.0,
+        "max_val": 800.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
       }
     },
     "z500_anom": {
@@ -485,6 +934,9 @@
       "levelist": 500,
       "type": "fc",
       "unit": "m",
+      "is_anomaly": true,
+      "clim_key": "z500",
+      "anom_kind": "height",
       "scaling": {
         "mode": "linear",
         "min_val": -500.0,
@@ -494,8 +946,511 @@
       "filename_patterns": {
         "grib": "{model}_{param}_{step:03d}.grib2",
         "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
-        "run_contours": "{model}_z500_{date}_{run}z_contours.json",
-        "latest_contours": "{model}_z500_contours.json",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "z850_anom": {
+      "id": "z850_anom",
+      "name": "850mb Height Anomaly",
+      "grib_param": "gh",
+      "levtype": "pl",
+      "levelist": 850,
+      "type": "fc",
+      "unit": "m",
+      "is_anomaly": true,
+      "clim_key": "z850",
+      "anom_kind": "height",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -500.0,
+        "max_val": 500.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "z700_anom": {
+      "id": "z700_anom",
+      "name": "700mb Height Anomaly",
+      "grib_param": "gh",
+      "levtype": "pl",
+      "levelist": 700,
+      "type": "fc",
+      "unit": "m",
+      "is_anomaly": true,
+      "clim_key": "z700",
+      "anom_kind": "height",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -500.0,
+        "max_val": 500.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "z100_anom": {
+      "id": "z100_anom",
+      "name": "100mb Height Anomaly",
+      "grib_param": "gh",
+      "levtype": "pl",
+      "levelist": 100,
+      "type": "fc",
+      "unit": "m",
+      "is_anomaly": true,
+      "clim_key": "z100",
+      "anom_kind": "height",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -1000.0,
+        "max_val": 1000.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "z50_anom": {
+      "id": "z50_anom",
+      "name": "50mb Height Anomaly",
+      "grib_param": "gh",
+      "levtype": "pl",
+      "levelist": 50,
+      "type": "fc",
+      "unit": "m",
+      "is_anomaly": true,
+      "clim_key": "z50",
+      "anom_kind": "height",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -1000.0,
+        "max_val": 1000.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "2t_anom": {
+      "id": "2t_anom",
+      "name": "2m Temperature Anomaly",
+      "grib_param": "t2m",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "2t",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -30.0,
+        "max_val": 33.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t850_anom": {
+      "id": "t850_anom",
+      "name": "850mb Temperature Anomaly",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 850,
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "t850",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -36.0,
+        "max_val": 36.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t700_anom": {
+      "id": "t700_anom",
+      "name": "700mb Temperature Anomaly",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 700,
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "t700",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -36.0,
+        "max_val": 36.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t500_anom": {
+      "id": "t500_anom",
+      "name": "500mb Temperature Anomaly",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 500,
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "t500",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -36.0,
+        "max_val": 36.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t100_anom": {
+      "id": "t100_anom",
+      "name": "100mb Temperature Anomaly",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 100,
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "t100",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -36.0,
+        "max_val": 36.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t50_anom": {
+      "id": "t50_anom",
+      "name": "50mb Temperature Anomaly",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 50,
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "t50",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -36.0,
+        "max_val": 36.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "t10_anom": {
+      "id": "t10_anom",
+      "name": "10mb Temp Anomaly",
+      "grib_param": "t",
+      "levtype": "pl",
+      "levelist": 10,
+      "type": "fc",
+      "unit": "°F",
+      "is_anomaly": true,
+      "clim_key": "t10",
+      "anom_kind": "temp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -40.0,
+        "max_val": 40.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "mslp_anom": {
+      "id": "mslp_anom",
+      "name": "MSLP Anomaly",
+      "grib_param": "msl",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "mb",
+      "is_anomaly": true,
+      "clim_key": "mslp",
+      "anom_kind": "mslp",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -52.0,
+        "max_val": 52.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "w100_anom": {
+      "id": "w100_anom",
+      "name": "100mb Wind Anomaly",
+      "grib_param": [
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": 100,
+      "type": "fc",
+      "unit": "kts",
+      "is_anomaly": true,
+      "clim_key": "w100",
+      "anom_kind": "wind",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -80.0,
+        "max_val": 80.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "w50_anom": {
+      "id": "w50_anom",
+      "name": "50mb Wind Anomaly",
+      "grib_param": [
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": 50,
+      "type": "fc",
+      "unit": "kts",
+      "is_anomaly": true,
+      "clim_key": "w50",
+      "anom_kind": "wind",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -80.0,
+        "max_val": 80.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "pwat_anom": {
+      "id": "pwat_anom",
+      "name": "PWAT Anomaly",
+      "grib_param": "pwat",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "is_anomaly": true,
+      "clim_key": "pwat",
+      "anom_kind": "pwat",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -2.0,
+        "max_val": 2.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tp_5d_anom": {
+      "id": "tp_5d_anom",
+      "name": "5-Day Precip Anomaly",
+      "grib_param": "tp",
+      "interval_hours": 120,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "is_anomaly": true,
+      "clim_key": "tp_5d",
+      "anom_kind": "precip_window",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -4.0,
+        "max_val": 4.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tp_7d_anom": {
+      "id": "tp_7d_anom",
+      "name": "7-Day Precip Anomaly",
+      "grib_param": "tp",
+      "interval_hours": 168,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "is_anomaly": true,
+      "clim_key": "tp_7d",
+      "anom_kind": "precip_window",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -4.0,
+        "max_val": 4.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tp_10d_anom": {
+      "id": "tp_10d_anom",
+      "name": "10-Day Precip Anomaly",
+      "grib_param": "tp",
+      "interval_hours": 240,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "is_anomaly": true,
+      "clim_key": "tp_10d",
+      "anom_kind": "precip_window",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -4.0,
+        "max_val": 4.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "lr700_500_anom": {
+      "id": "lr700_500_anom",
+      "name": "700-500mb Lapse Rate Anomaly",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        500,
+        700
+      ],
+      "type": "fc",
+      "unit": "°C/km",
+      "is_anomaly": true,
+      "clim_key": "lr700_500",
+      "anom_kind": "lapse",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -10.0,
+        "max_val": 10.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
       }
@@ -503,7 +1458,10 @@
     "w250": {
       "id": "w250",
       "name": "250mb Wind & Height",
-      "grib_param": ["u", "v"],
+      "grib_param": [
+        "u",
+        "v"
+      ],
       "levtype": "pl",
       "levelist": 250,
       "type": "fc",
@@ -511,19 +1469,28 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 1.943844,
-        "val_points": [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0],
-        "byte_points": [0, 40, 75, 110, 145, 180, 210, 235, 255]
-      },
-      "contour_source": {
-        "grib_param": "gh",
-        "levtype": "pl",
-        "levelist": 250,
-        "unit": "dam"
-      },
-      "contours_settings": {
-        "blur_kernel": [3, 3],
-        "blur_sigma": 0.9,
-        "coarsen_stride": 2
+        "val_points": [
+          0.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          250.0
+        ],
+        "byte_points": [
+          0,
+          40,
+          75,
+          110,
+          145,
+          180,
+          210,
+          235,
+          255
+        ]
       },
       "contours": [
         {
@@ -544,12 +1511,29 @@
         "latest_contours": "{model}_z250_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 250,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
       }
     },
     "w300": {
       "id": "w300",
       "name": "300mb Wind & Height",
-      "grib_param": ["u", "v"],
+      "grib_param": [
+        "u",
+        "v"
+      ],
       "levtype": "pl",
       "levelist": 300,
       "type": "fc",
@@ -557,19 +1541,28 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 1.943844,
-        "val_points": [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0],
-        "byte_points": [0, 40, 75, 110, 145, 180, 210, 235, 255]
-      },
-      "contour_source": {
-        "grib_param": "gh",
-        "levtype": "pl",
-        "levelist": 300,
-        "unit": "dam"
-      },
-      "contours_settings": {
-        "blur_kernel": [3, 3],
-        "blur_sigma": 0.9,
-        "coarsen_stride": 2
+        "val_points": [
+          0.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          250.0
+        ],
+        "byte_points": [
+          0,
+          40,
+          75,
+          110,
+          145,
+          180,
+          210,
+          235,
+          255
+        ]
       },
       "contours": [
         {
@@ -590,12 +1583,29 @@
         "latest_contours": "{model}_z300_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 300,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
       }
     },
     "w500": {
       "id": "w500",
       "name": "500mb Wind & Height",
-      "grib_param": ["u", "v"],
+      "grib_param": [
+        "u",
+        "v"
+      ],
       "levtype": "pl",
       "levelist": 500,
       "type": "fc",
@@ -603,8 +1613,28 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 1.943844,
-        "val_points": [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0],
-        "byte_points": [0, 40, 75, 110, 145, 180, 210, 235, 255]
+        "val_points": [
+          0.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          250.0
+        ],
+        "byte_points": [
+          0,
+          40,
+          75,
+          110,
+          145,
+          180,
+          210,
+          235,
+          255
+        ]
       },
       "contours": [],
       "filename_patterns": {
@@ -619,7 +1649,10 @@
     "w700": {
       "id": "w700",
       "name": "700mb Wind & Height",
-      "grib_param": ["u", "v"],
+      "grib_param": [
+        "u",
+        "v"
+      ],
       "levtype": "pl",
       "levelist": 700,
       "type": "fc",
@@ -627,19 +1660,28 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 1.943844,
-        "val_points": [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0],
-        "byte_points": [0, 40, 75, 110, 145, 180, 210, 235, 255]
-      },
-      "contour_source": {
-        "grib_param": "gh",
-        "levtype": "pl",
-        "levelist": 700,
-        "unit": "dam"
-      },
-      "contours_settings": {
-        "blur_kernel": [3, 3],
-        "blur_sigma": 0.9,
-        "coarsen_stride": 2
+        "val_points": [
+          0.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          250.0
+        ],
+        "byte_points": [
+          0,
+          40,
+          75,
+          110,
+          145,
+          180,
+          210,
+          235,
+          255
+        ]
       },
       "contours": [
         {
@@ -660,12 +1702,29 @@
         "latest_contours": "{model}_z700_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 700,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
       }
     },
     "w850": {
       "id": "w850",
       "name": "850mb Wind & Height",
-      "grib_param": ["u", "v"],
+      "grib_param": [
+        "u",
+        "v"
+      ],
       "levtype": "pl",
       "levelist": 850,
       "type": "fc",
@@ -673,19 +1732,28 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 1.943844,
-        "val_points": [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0],
-        "byte_points": [0, 40, 75, 110, 145, 180, 210, 235, 255]
-      },
-      "contour_source": {
-        "grib_param": "gh",
-        "levtype": "pl",
-        "levelist": 850,
-        "unit": "dam"
-      },
-      "contours_settings": {
-        "blur_kernel": [3, 3],
-        "blur_sigma": 0.9,
-        "coarsen_stride": 2
+        "val_points": [
+          0.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          250.0
+        ],
+        "byte_points": [
+          0,
+          40,
+          75,
+          110,
+          145,
+          180,
+          210,
+          235,
+          255
+        ]
       },
       "contours": [
         {
@@ -706,12 +1774,29 @@
         "latest_contours": "{model}_z850_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 850,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
       }
     },
     "w925": {
       "id": "w925",
       "name": "925mb Wind & Height",
-      "grib_param": ["u", "v"],
+      "grib_param": [
+        "u",
+        "v"
+      ],
       "levtype": "pl",
       "levelist": 925,
       "type": "fc",
@@ -719,19 +1804,28 @@
       "scaling": {
         "mode": "piecewise",
         "unit_multiplier": 1.943844,
-        "val_points": [0.0, 50.0, 75.0, 100.0, 125.0, 150.0, 175.0, 200.0, 250.0],
-        "byte_points": [0, 40, 75, 110, 145, 180, 210, 235, 255]
-      },
-      "contour_source": {
-        "grib_param": "gh",
-        "levtype": "pl",
-        "levelist": 925,
-        "unit": "dam"
-      },
-      "contours_settings": {
-        "blur_kernel": [3, 3],
-        "blur_sigma": 0.9,
-        "coarsen_stride": 2
+        "val_points": [
+          0.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0,
+          250.0
+        ],
+        "byte_points": [
+          0,
+          40,
+          75,
+          110,
+          145,
+          180,
+          210,
+          235,
+          255
+        ]
       },
       "contours": [
         {
@@ -752,7 +1846,1982 @@
         "latest_contours": "{model}_z925_contours.json",
         "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
         "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 925,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
       }
+    },
+    "w100": {
+      "id": "w100",
+      "name": "100mb Wind & Height",
+      "grib_param": [
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": 100,
+      "type": "fc",
+      "unit": "kts",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.943844,
+        "val_points": [
+          0.0,
+          25.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0
+        ],
+        "byte_points": [
+          0,
+          32,
+          64,
+          96,
+          128,
+          160,
+          192,
+          224,
+          255
+        ]
+      },
+      "contours": [
+        {
+          "id": "z100_10dam",
+          "name": "100mb Height",
+          "color": "#000000",
+          "width": 1.6,
+          "opacity": 0.9,
+          "interval": 10.0,
+          "dynamic": true,
+          "unit": "dam"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_z100_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_z100_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 100,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
+      }
+    },
+    "w50": {
+      "id": "w50",
+      "name": "50mb Wind & Height",
+      "grib_param": [
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": 50,
+      "type": "fc",
+      "unit": "kts",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.943844,
+        "val_points": [
+          0.0,
+          25.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0
+        ],
+        "byte_points": [
+          0,
+          32,
+          64,
+          96,
+          128,
+          160,
+          192,
+          224,
+          255
+        ]
+      },
+      "contours": [
+        {
+          "id": "z50_10dam",
+          "name": "50mb Height",
+          "color": "#000000",
+          "width": 1.6,
+          "opacity": 0.9,
+          "interval": 10.0,
+          "dynamic": true,
+          "unit": "dam"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_z50_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_z50_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 50,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
+      }
+    },
+    "w10_mb": {
+      "id": "w10_mb",
+      "name": "10mb Wind & Height",
+      "grib_param": [
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": 10,
+      "type": "fc",
+      "unit": "kts",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.943844,
+        "val_points": [
+          0.0,
+          25.0,
+          50.0,
+          75.0,
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0
+        ],
+        "byte_points": [
+          0,
+          32,
+          64,
+          96,
+          128,
+          160,
+          192,
+          224,
+          255
+        ]
+      },
+      "contours": [
+        {
+          "id": "z10_10dam",
+          "name": "10mb Height",
+          "color": "#000000",
+          "width": 1.6,
+          "opacity": 0.9,
+          "interval": 10.0,
+          "dynamic": true,
+          "unit": "dam"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_z10_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_z10_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "contour_source": {
+        "grib_param": "gh",
+        "levtype": "pl",
+        "levelist": 10,
+        "unit": "dam"
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          3,
+          3
+        ],
+        "blur_sigma": 0.9,
+        "coarsen_stride": 2
+      }
+    },
+    "w10": {
+      "id": "w10",
+      "name": "10m Wind Speed",
+      "grib_param": [
+        "10u",
+        "10v"
+      ],
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "kts",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.943844,
+        "val_points": [
+          0.0,
+          175.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "gust10": {
+      "id": "gust10",
+      "name": "10m Wind Gust",
+      "grib_param": "gust",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "kts",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.943844,
+        "val_points": [
+          0.0,
+          175.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "max_gust10": {
+      "id": "max_gust10",
+      "name": "Accum. Max 10m Wind Gust",
+      "grib_param": "gust",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "kts",
+      "is_max_accum": true,
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.943844,
+        "val_points": [
+          0.0,
+          175.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh1000": {
+      "id": "rh1000",
+      "name": "1000mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 1000,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh925": {
+      "id": "rh925",
+      "name": "925mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 925,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh850": {
+      "id": "rh850",
+      "name": "850mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 850,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh700": {
+      "id": "rh700",
+      "name": "700mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 700,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh600": {
+      "id": "rh600",
+      "name": "600mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 600,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh500": {
+      "id": "rh500",
+      "name": "500mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 500,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh400": {
+      "id": "rh400",
+      "name": "400mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 400,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh300": {
+      "id": "rh300",
+      "name": "300mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 300,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh250": {
+      "id": "rh250",
+      "name": "250mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 250,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh200": {
+      "id": "rh200",
+      "name": "200mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 200,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh150": {
+      "id": "rh150",
+      "name": "150mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 150,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh100": {
+      "id": "rh100",
+      "name": "100mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 100,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh50": {
+      "id": "rh50",
+      "name": "50mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 50,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "rh10": {
+      "id": "rh10",
+      "name": "10mb Relative Humidity",
+      "grib_param": "rh",
+      "levtype": "pl",
+      "levelist": 10,
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 100.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "omega850": {
+      "id": "omega850",
+      "name": "850mb Vertical Velocity",
+      "grib_param": "w",
+      "levtype": "pl",
+      "levelist": 850,
+      "type": "fc",
+      "unit": "µbar/s",
+      "scaling": {
+        "mode": "linear",
+        "unit_multiplier": 10.0,
+        "min_val": -70.0,
+        "max_val": 70.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "omega700": {
+      "id": "omega700",
+      "name": "700mb Vertical Velocity",
+      "grib_param": "w",
+      "levtype": "pl",
+      "levelist": 700,
+      "type": "fc",
+      "unit": "µbar/s",
+      "scaling": {
+        "mode": "linear",
+        "unit_multiplier": 10.0,
+        "min_val": -70.0,
+        "max_val": 70.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "omega500": {
+      "id": "omega500",
+      "name": "500mb Vertical Velocity",
+      "grib_param": "w",
+      "levtype": "pl",
+      "levelist": 500,
+      "type": "fc",
+      "unit": "µbar/s",
+      "scaling": {
+        "mode": "linear",
+        "unit_multiplier": 10.0,
+        "min_val": -70.0,
+        "max_val": 70.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "omega850_700": {
+      "id": "omega850_700",
+      "name": "850-700mb Mean Omega",
+      "grib_param": "w",
+      "levtype": "pl",
+      "levelist": [
+        700,
+        850
+      ],
+      "type": "fc",
+      "unit": "µbar/s",
+      "scaling": {
+        "mode": "linear",
+        "unit_multiplier": 10.0,
+        "min_val": -70.0,
+        "max_val": 70.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "omega700_500": {
+      "id": "omega700_500",
+      "name": "700-500mb Mean Omega",
+      "grib_param": "w",
+      "levtype": "pl",
+      "levelist": [
+        500,
+        700
+      ],
+      "type": "fc",
+      "unit": "µbar/s",
+      "scaling": {
+        "mode": "linear",
+        "unit_multiplier": 10.0,
+        "min_val": -70.0,
+        "max_val": 70.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tcc": {
+      "id": "tcc",
+      "name": "Total Cloud Cover",
+      "grib_param": "tcc",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          100.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "lcc": {
+      "id": "lcc",
+      "name": "Low Cloud Cover",
+      "grib_param": "lcc",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          100.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "mcc": {
+      "id": "mcc",
+      "name": "Mid Cloud Cover",
+      "grib_param": "mcc",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          100.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "hcc": {
+      "id": "hcc",
+      "name": "High Cloud Cover",
+      "grib_param": "hcc",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "%",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          100.0
+        ],
+        "byte_points": [
+          0,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "mt_1000_700": {
+      "id": "mt_1000_700",
+      "name": "1000-700mb Moisture Transport",
+      "derived": "moisture_transport",
+      "grib_param": [
+        "q",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        1000,
+        925,
+        850,
+        700
+      ],
+      "type": "fc",
+      "unit": "kg/m/s",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 2000.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "mt_850_700": {
+      "id": "mt_850_700",
+      "name": "850-700mb Moisture Transport",
+      "derived": "moisture_transport",
+      "grib_param": [
+        "q",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        850,
+        700
+      ],
+      "type": "fc",
+      "unit": "kg/m/s",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 1200.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "mt_850_500": {
+      "id": "mt_850_500",
+      "name": "850-500mb Moisture Transport",
+      "derived": "moisture_transport",
+      "grib_param": [
+        "q",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        850,
+        700,
+        600,
+        500
+      ],
+      "type": "fc",
+      "unit": "kg/m/s",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 2000.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "mt_700_500": {
+      "id": "mt_700_500",
+      "name": "700-500mb Moisture Transport",
+      "derived": "moisture_transport",
+      "grib_param": [
+        "q",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        700,
+        600,
+        500
+      ],
+      "type": "fc",
+      "unit": "kg/m/s",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 1200.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "ivt": {
+      "id": "ivt",
+      "name": "Integrated Vapor Transport",
+      "derived": "ivt",
+      "grib_param": [
+        "q",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        1000,
+        925,
+        850,
+        700,
+        600,
+        500,
+        400,
+        300
+      ],
+      "type": "fc",
+      "unit": "kg/m/s",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 20.0,
+        "max_val": 2700.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "qdiv_700_500": {
+      "id": "qdiv_700_500",
+      "name": "700-500mb Q-Vector Divergence",
+      "derived": "q_div_layer",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        700,
+        600,
+        500
+      ],
+      "type": "fc",
+      "unit": "s^-1",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -16.0,
+        "max_val": 16.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "qdiv_850_500": {
+      "id": "qdiv_850_500",
+      "name": "850-500mb Q-Vector Divergence",
+      "derived": "q_div_layer",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        850,
+        700,
+        600,
+        500
+      ],
+      "type": "fc",
+      "unit": "s^-1",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -16.0,
+        "max_val": 16.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "qdiv_500_300": {
+      "id": "qdiv_500_300",
+      "name": "500-300mb Q-Vector Divergence",
+      "derived": "q_div_layer",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        500,
+        400,
+        300
+      ],
+      "type": "fc",
+      "unit": "s^-1",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -16.0,
+        "max_val": 16.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "qvec_850": {
+      "id": "qvec_850",
+      "name": "850mb Q-Vector",
+      "derived": "q_vector",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        850
+      ],
+      "type": "fc",
+      "unit": "10^2 kg/m^2/s^3",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 600.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "qvec_700": {
+      "id": "qvec_700",
+      "name": "700mb Q-Vector",
+      "derived": "q_vector",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        700
+      ],
+      "type": "fc",
+      "unit": "10^2 kg/m^2/s^3",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 600.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "qvec_500": {
+      "id": "qvec_500",
+      "name": "500mb Q-Vector",
+      "derived": "q_vector",
+      "grib_param": [
+        "t",
+        "gh"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        500
+      ],
+      "type": "fc",
+      "unit": "10^2 kg/m^2/s^3",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 0.0,
+        "max_val": 600.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tadv_1000": {
+      "id": "tadv_1000",
+      "name": "1000mb Temp Advection & Fronto",
+      "derived": "temp_adv_fronto",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        1000
+      ],
+      "type": "fc",
+      "unit": "°C/hr",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -15.0,
+        "max_val": 15.0
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          5,
+          5
+        ],
+        "blur_sigma": 1.0,
+        "coarsen_stride": 1
+      },
+      "contours": [
+        {
+          "id": "fronto_1000",
+          "name": "Frontogenesis",
+          "color": "#c169c1",
+          "width": 1.8,
+          "opacity": 0.9,
+          "start": 1.0,
+          "interval": 1.0,
+          "dynamic": true,
+          "unit": "K/100km/3hr"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tadv_925": {
+      "id": "tadv_925",
+      "name": "925mb Temp Advection & Fronto",
+      "derived": "temp_adv_fronto",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        925
+      ],
+      "type": "fc",
+      "unit": "°C/hr",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -15.0,
+        "max_val": 15.0
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          5,
+          5
+        ],
+        "blur_sigma": 1.0,
+        "coarsen_stride": 1
+      },
+      "contours": [
+        {
+          "id": "fronto_925",
+          "name": "Frontogenesis",
+          "color": "#c169c1",
+          "width": 1.8,
+          "opacity": 0.9,
+          "start": 1.0,
+          "interval": 1.0,
+          "dynamic": true,
+          "unit": "K/100km/3hr"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tadv_850": {
+      "id": "tadv_850",
+      "name": "850mb Temp Advection & Fronto",
+      "derived": "temp_adv_fronto",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        850
+      ],
+      "type": "fc",
+      "unit": "°C/hr",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -15.0,
+        "max_val": 15.0
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          5,
+          5
+        ],
+        "blur_sigma": 1.0,
+        "coarsen_stride": 1
+      },
+      "contours": [
+        {
+          "id": "fronto_850",
+          "name": "Frontogenesis",
+          "color": "#c169c1",
+          "width": 1.8,
+          "opacity": 0.9,
+          "start": 1.0,
+          "interval": 1.0,
+          "dynamic": true,
+          "unit": "K/100km/3hr"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "tadv_700": {
+      "id": "tadv_700",
+      "name": "700mb Temp Advection & Fronto",
+      "derived": "temp_adv_fronto",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        700
+      ],
+      "type": "fc",
+      "unit": "°C/hr",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -15.0,
+        "max_val": 15.0
+      },
+      "contours_settings": {
+        "blur_kernel": [
+          5,
+          5
+        ],
+        "blur_sigma": 1.0,
+        "coarsen_stride": 1
+      },
+      "contours": [
+        {
+          "id": "fronto_700",
+          "name": "Frontogenesis",
+          "color": "#c169c1",
+          "width": 1.8,
+          "opacity": 0.9,
+          "start": 1.0,
+          "interval": 1.0,
+          "dynamic": true,
+          "unit": "K/100km/3hr"
+        }
+      ],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "theta_2pvu": {
+      "id": "theta_2pvu",
+      "name": "2 PVU Potential Temperature",
+      "derived": "theta_2pvu",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        500,
+        400,
+        300,
+        250,
+        200,
+        150,
+        100
+      ],
+      "type": "fc",
+      "unit": "K",
+      "scaling": {
+        "mode": "linear",
+        "min_val": 170.0,
+        "max_val": 550.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "sepv_700_500": {
+      "id": "sepv_700_500",
+      "name": "700-500mb Sat. EPV",
+      "derived": "sepv_layer",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        700,
+        500
+      ],
+      "type": "fc",
+      "unit": "PVU",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -8.0,
+        "max_val": 8.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "sepv_850_700": {
+      "id": "sepv_850_700",
+      "name": "850-700mb Sat. EPV",
+      "derived": "sepv_layer",
+      "grib_param": [
+        "t",
+        "u",
+        "v"
+      ],
+      "levtype": "pl",
+      "levelist": [
+        850,
+        700
+      ],
+      "type": "fc",
+      "unit": "PVU",
+      "scaling": {
+        "mode": "linear",
+        "min_val": -8.0,
+        "max_val": 8.0
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "kuchera": {
+      "id": "kuchera",
+      "name": "Total Snowfall (Kuchera)",
+      "derived": "kuchera_snow",
+      "grib_param": "weasd",
+      "is_snow": true,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "kuchera_6h": {
+      "id": "kuchera_6h",
+      "name": "6-Hour Snowfall (Kuchera)",
+      "derived": "kuchera_snow",
+      "grib_param": "weasd",
+      "is_snow": true,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 6
+    },
+    "kuchera_24h": {
+      "id": "kuchera_24h",
+      "name": "24-Hour Snowfall (Kuchera)",
+      "derived": "kuchera_snow",
+      "grib_param": "weasd",
+      "is_snow": true,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 24
+    },
+    "kuchera_48h": {
+      "id": "kuchera_48h",
+      "name": "48-Hour Snowfall (Kuchera)",
+      "derived": "kuchera_snow",
+      "grib_param": "weasd",
+      "is_snow": true,
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 48
+    },
+    "sdepth": {
+      "id": "sdepth",
+      "name": "Total Snow Depth Change",
+      "derived": "snow_depth",
+      "grib_param": "snod",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "sdepth_6h": {
+      "id": "sdepth_6h",
+      "name": "6-Hour Snow Depth Change",
+      "derived": "snow_depth",
+      "grib_param": "snod",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 6
+    },
+    "sdepth_24h": {
+      "id": "sdepth_24h",
+      "name": "24-Hour Snow Depth Change",
+      "derived": "snow_depth",
+      "grib_param": "snod",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 24
+    },
+    "sdepth_48h": {
+      "id": "sdepth_48h",
+      "name": "48-Hour Snow Depth Change",
+      "derived": "snow_depth",
+      "grib_param": "snod",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          1.0,
+          10.0,
+          36.0,
+          150.0
+        ],
+        "byte_points": [
+          0,
+          100,
+          200,
+          226,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 48
+    },
+    "fzra": {
+      "id": "fzra",
+      "name": "Total Freezing Rain",
+      "derived": "fzra",
+      "grib_param": "tp",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          0.1,
+          0.5,
+          1.0,
+          4.0
+        ],
+        "byte_points": [
+          0,
+          75,
+          150,
+          200,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      }
+    },
+    "fzra_6h": {
+      "id": "fzra_6h",
+      "name": "6-Hour Freezing Rain",
+      "derived": "fzra",
+      "grib_param": "tp",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          0.1,
+          0.5,
+          1.0,
+          4.0
+        ],
+        "byte_points": [
+          0,
+          75,
+          150,
+          200,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 6
+    },
+    "fzra_24h": {
+      "id": "fzra_24h",
+      "name": "24-Hour Freezing Rain",
+      "derived": "fzra",
+      "grib_param": "tp",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          0.1,
+          0.5,
+          1.0,
+          4.0
+        ],
+        "byte_points": [
+          0,
+          75,
+          150,
+          200,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 24
+    },
+    "fzra_48h": {
+      "id": "fzra_48h",
+      "name": "48-Hour Freezing Rain",
+      "derived": "fzra",
+      "grib_param": "tp",
+      "levtype": "sfc",
+      "type": "fc",
+      "unit": "in",
+      "scaling": {
+        "mode": "piecewise",
+        "unit_multiplier": 1.0,
+        "val_points": [
+          0.0,
+          0.1,
+          0.5,
+          1.0,
+          4.0
+        ],
+        "byte_points": [
+          0,
+          75,
+          150,
+          200,
+          255
+        ]
+      },
+      "contours": [],
+      "filename_patterns": {
+        "grib": "{model}_{param}_{step:03d}.grib2",
+        "volume": "{model}_{param}_{date}_{run}z_volume_{chunk_idx}.bin",
+        "run_contours": "{model}_{param}_{date}_{run}z_contours.json",
+        "latest_contours": "{model}_{param}_contours.json",
+        "run_manifest": "{model}_{param}_{date}_{run}z_manifest.json",
+        "latest_manifest": "{model}_{param}_manifest.json"
+      },
+      "interval_hours": 48
     }
   }
 }
