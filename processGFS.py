@@ -1885,6 +1885,7 @@ def run_live_gfs_pipeline(
                         chosen_run,
                         batch_name,
                         batch_index,
+                        cube_coord=cube_coord,
                     )
 
                 if next_chunk_to_seal >= len(CHUNK_DEFS):
