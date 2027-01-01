@@ -21,6 +21,7 @@ import contourpy
 import gzip
 import struct
 import diagnostics as diag
+import cube_packer
 
 os.environ["GDAL_NUM_THREADS"] = "ALL_CPUS"
 os.environ.setdefault("TQDM_DISABLE", "1")
@@ -440,6 +441,7 @@ SFC_SEARCH_MAP = {
     "lcc": ":LCDC:low cloud layer:",
     "mcc": ":MCDC:middle cloud layer:",
     "hcc": ":HCDC:high cloud layer:",
+    **cube_packer.CUBE_SFC_SEARCH,
 }
 
 PL_NAME_MAP = {
@@ -467,7 +469,7 @@ F000_ABSENT_FIELDS = {
     ("sfc", "lcc", None),
     ("sfc", "mcc", None),
     ("sfc", "hcc", None),
-}
+} | cube_packer.CUBE_F000_ABSENT
 
 
 def canonical_field_key(levtype, grib_key, level=None):
@@ -619,9 +621,14 @@ def _decode_single_grib_bytes(raw_bytes, tmp_dir, tag):
                 pass
 
 
-def collect_required_fields_for_params(param_configs, step):
+def collect_required_fields_for_params(param_configs, step, enable_cubes=False):
     """Returns set of canonical field keys needed across all params in this runner at `step`."""
     fields = set()
+    if enable_cubes:
+        for fk in cube_packer.get_cube_required_fields():
+            if step == 0 and fk in F000_ABSENT_FIELDS:
+                continue
+            fields.add(fk)
     for cfg in param_configs.values():
         pid = cfg["id"].lower()
         derived = cfg.get("derived")
@@ -1455,6 +1462,7 @@ def seal_and_commit_chunks(
     chosen_run,
     batch_name,
     batch_index,
+    cube_coord=None,
 ):
     """
     Seals all chunks in `chunk_indices` across every parameter in `param_configs`
@@ -1594,7 +1602,13 @@ def seal_and_commit_chunks(
                 with open(os.path.join(staging_dir, mf), "w", encoding="utf-8") as f:
                     json.dump(manifest, f, indent=2)
 
-        if written_params == 0:
+        cube_tiles_written = 0
+        if cube_coord is not None:
+            cube_tiles_written = cube_coord.seal_chunks_into_staging(
+                chunk_indices, CHUNK_DEFS, staging_dir, gzip_threads=GZIP_THREADS
+            )
+
+        if written_params == 0 and cube_tiles_written == 0:
             return True
 
         t_gz = time.perf_counter()
@@ -1646,6 +1660,11 @@ def run_live_gfs_pipeline(
     os.makedirs(tmp_dir, exist_ok=True)
 
     seq_coord = SequentialCoordinator(seq_configs, target_date, chosen_run, tmp_dir) if seq_configs else None
+    enable_cubes = (batch_index == 3)
+    cube_coord = (
+        cube_packer.CubeCoordinator(MODEL_NAME, target_date, chosen_run, GRID_SHAPE, tmp_dir)
+        if enable_cubes else None
+    )
 
     ready_frames = {pid: {} for pid in param_configs}
     ready_ptypes = {}
@@ -1708,7 +1727,7 @@ def run_live_gfs_pipeline(
                 processed_any_this_round = False
                 for step in to_process:
                     t_step = time.perf_counter()
-                    needed = collect_required_fields_for_params(param_configs, step)
+                    needed = collect_required_fields_for_params(param_configs, step, enable_cubes=enable_cubes)
                     fields, lats, lons, missing_idx, failed = fetch_hour_fields(
                         target_date, chosen_run, step, needed, tmp_dir
                     )
@@ -1754,6 +1773,10 @@ def run_live_gfs_pipeline(
                     seq_ok = True
                     if seq_coord is not None:
                         seq_ok = seq_coord.stage_step_inputs(step, fields)
+
+                    # Stage vertical sounding/cross-section cube step to /tmp
+                    if cube_coord is not None:
+                        cube_coord.stage_step(step, fields)
 
                     # Release raw float32 GRIB arrays immediately
                     fields.clear()
@@ -1824,6 +1847,7 @@ def run_live_gfs_pipeline(
                             chosen_run,
                             batch_name,
                             batch_index,
+                            cube_coord=cube_coord,
                         )
 
                 # Also advance frontier & seal if a gap timeout just unblocked a chunk
@@ -1911,6 +1935,7 @@ def run_live_gfs_pipeline(
                                 chosen_run,
                                 batch_name,
                                 batch_index,
+                                cube_coord=cube_coord,
                             )
                         break
                     if poll_num % 3 == 0:
