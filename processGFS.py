@@ -20,7 +20,7 @@ import requests
 import contourpy
 import gzip
 import struct
-import diagnostics as diag
+import diagnostics as diag 
 
 os.environ["GDAL_NUM_THREADS"] = "ALL_CPUS"
 os.environ.setdefault("TQDM_DISABLE", "1")
