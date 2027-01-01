@@ -1,23 +1,8 @@
 name: Generate GFS Weather Maps (Live Hour-by-Hour)
 
-run-name: >-
-  ${{
-    github.event_name == 'workflow_dispatch' && format('GFS {0} {1}z', inputs.date, inputs.run) ||
-    (github.event.schedule == '20 3 * * *' && 'GFS 00z (live)') ||
-    (github.event.schedule == '20 9 * * *' && 'GFS 06z (live)') ||
-    (github.event.schedule == '20 15 * * *' && 'GFS 12z (live)') ||
-    (github.event.schedule == '20 21 * * *' && 'GFS 18z (live)') ||
-    'GFS build'
-  }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('GFS {0} {1}z', inputs.date, inputs.run) || 'GFS build' }}
 
 on:
-  schedule:
-    # GFS F000 posts ~03:25, 09:25, 15:25, 21:25 UTC
-    # (= 10:25pm/4:25am/10:25am/4:25pm EST | 11:25pm/5:25am/11:25am/5:25pm EDT)
-    - cron: '20 3 * * *'   # 00z run
-    - cron: '20 9 * * *'   # 06z run
-    - cron: '20 15 * * *'  # 12z run
-    - cron: '20 21 * * *'  # 18z run
   push:
     branches:
       - main
@@ -34,16 +19,9 @@ on:
 
 # One workflow run per model cycle, so different runs never wait on each other
 concurrency:
-  group: >-
-    gfs-${{ inputs.date || 'auto' }}-${{
-      inputs.run ||
-      (github.event.schedule == '20 3 * * *' && '00') ||
-      (github.event.schedule == '20 9 * * *' && '06') ||
-      (github.event.schedule == '20 15 * * *' && '12') ||
-      (github.event.schedule == '20 21 * * *' && '18') ||
-      'auto'
-    }}
+  group: gfs-${{ inputs.date || 'auto' }}-${{ inputs.run || 'auto' }}
   cancel-in-progress: false
+
 
 jobs:
   build-and-plot:
@@ -99,31 +77,6 @@ jobs:
         RUN_HOUR: ${{ inputs.run }}
       run: |
         PARAMS="${{ matrix.params }}"
-        if [ -z "$RUN_DATE" ] || [ -z "$RUN_HOUR" ]; then
-          case "${{ github.event.schedule }}" in
-            "20 3 * * *")
-              RUN_HOUR="00"
-              RUN_DATE="$(date -u +%Y%m%d)"
-              ;;
-            "20 9 * * *")
-              RUN_HOUR="06"
-              RUN_DATE="$(date -u +%Y%m%d)"
-              ;;
-            "20 15 * * *")
-              RUN_HOUR="12"
-              RUN_DATE="$(date -u +%Y%m%d)"
-              ;;
-            "20 21 * * *")
-              RUN_HOUR="18"
-              if [ "$(date -u +%-H)" -lt 3 ]; then
-                RUN_DATE="$(date -u -d 'yesterday' +%Y%m%d)"
-              else
-                RUN_DATE="$(date -u +%Y%m%d)"
-              fi
-              ;;
-          esac
-        fi
-
         if [ -n "$RUN_DATE" ] && [ -n "$RUN_HOUR" ]; then
           python processGFS.py --date "$RUN_DATE" --run "$RUN_HOUR" --batch-name "${{ matrix.name }}" --batch-index "${{ matrix.batch_index }}" ${{ matrix.prune_flag }} $PARAMS
         else
